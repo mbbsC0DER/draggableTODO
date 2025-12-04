@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do adv</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+    />
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+    <main>
+        <nav>
+            <h1>Kanban Board</h1>
+            <button class="add-task">
+               <i class="ri-add-large-line"></i> Add task 
+            </button>
+        </nav>
+        <section >
+            <div class="todo-column columns">
+                <h2 class="new-task">New tasks</h2>
+                <div class="task-list pending">
+                    <!-- <div class="task" draggable="true">
+                        <h3>This is my 1st task Lorem ipsum,</h3>
+                        <div class="delete-btn">
+                            <i class="ri-delete-bin-5-fill"></i></div>
+                    </div> -->
+                </div>
+            </div>
+            <div class="doing-column columns">
+                <h2 class="working-on">Working on</h2>
+                <div class="task-list ongoing">
+                    <!-- <div class="task">
+                    </div> -->
+                </div>
+            </div>
+            <div class="done-column columns">
+                <h2 class="tasks-done">Tasks done</h2>
+                <div class="task-list finished">
+                    <!-- <div class="task">
+                        task 1 
+                    </div> -->
+                </div>
+            </div>
+        </section>
+        <div class="modal add-task">
+            <!-- <div class="bg"></div> -->
+            <div class="center">
+                <div class="top">
+                    <h1>Add new task</h1>
+                    <button id="add-new-task">Done</button>
+                </div>
+                <div class="title">
+                    <div>Task title : </div>
+                    <input type="text" placeholder="Type your task" id="taskTitle" required>
+                </div>
+                <div class="desc">
+                    <div>Task description : </div>
+                    <input type="text" id="taskDesc" placeholder="add description" required>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+<script src="script.js"></script>
+</html>

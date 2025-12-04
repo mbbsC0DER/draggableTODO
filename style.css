@@ -1,0 +1,232 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+:root {
+  --pri-bg-color: rgb(255, 255, 255);
+  --pri-text-color: black;
+  --dark-gray: oklch(79.133% 0.01222 264.554);
+  --light-gray: oklch(87.2% 0.01 258.338);
+  --lighter-gray: oklch(92.8% 0.006 264.531);
+  --lime: oklch(84.1% 0.238 128.85);
+  --green: oklch(72.3% 0.219 149.579);
+  --red: oklch(64.624% 0.23943 25.341);
+  --purple: oklch(66.7% 0.295 322.15);
+  --blue: oklch(64.336% 0.19196 258.652);
+  --task: #fff6cd;
+  --task-border: #e5d579;
+  --add-btn:oklch(82.8% 0.189 84.429) ;
+  --s: 0.5rem;
+  --xs: 0.2rem;
+  --m: 1rem;
+  --l: 1.5rem;
+  --xl: 2rem;
+  --xxl: 4rem;
+  --s-4: 4px;
+  --xs-2: 2px;
+  --m-10: 10px;
+  --l-12: 12px;
+  --xl-20: 20px;
+  --xxl-40: 40px;
+}
+
+main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--pri-bg-color);
+}
+main nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--light-gray);
+  padding: var(--s) var(--m);
+}
+main nav h1 {
+  font-size: var(--l);
+}
+main nav button {
+  display: flex;
+  gap: var(--xs);
+  justify-content: center;
+  align-items: center;
+  font-size: var(--m);
+  font-weight: 600;
+  padding: var(--s) var(--m-10);
+  border: none;
+  border: var(--xs-2) solid black;
+  border-radius: var(--xxl-40);
+  background-color: var(--add-btn);
+  cursor: pointer;
+}
+main nav .add-task:active {
+  scale: 0.95;
+}
+main section {
+  flex-grow: 1;
+  display: flex;
+  padding: var(--m);
+  gap: var(--xl);
+  justify-content: space-evenly;
+}
+main section .columns {
+  max-width: 33%;
+  border: var(--xs-2) solid black;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--m);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  transition: all 0.2s ease;
+}
+main section .columns h2 {
+  border-radius: var(--l-12) var(--l-12) 0 0;
+  text-align: center;
+  padding: var(--s) var(--m);
+  font-size: var(--xl);
+}
+main section .columns .task-list {
+  display: flex;
+  gap: var(--m-10);
+  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  flex-grow: 1;
+  padding: var(--m);
+}
+main section .columns .task-list .task {
+  display: flex;
+  gap: var();
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--m);
+  background: var(--task);
+  border: var(--xs-2) solid var(--task-border);
+  border-radius: var(--m-10);
+  cursor: grab;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+main section .columns .task-list .task div.delete-btn {
+  padding: var(--xs) var(--s);
+  font-size: var(--l);
+  color: var(--pri-bg-color);
+  background-color: rgb(238, 35, 35);
+  border-radius: var(--m);
+  cursor: pointer;
+}
+main section .columns .task-list .task div.delete-btn i {
+  pointer-events: none;
+}
+main section .todo-column h2 {
+  background-color: var(--purple);
+}
+main section .doing-column h2 {
+  background-color: var(--blue);
+}
+main section .done-column h2 {
+  background-color: var(--lime);
+}
+main div.modal {
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: rgba(123, 123, 123, 0.547);
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  display: none;
+  transition: all 0.2s ease;
+}
+main div.modal .center {
+  position: fixed;
+  background-color: var(--add-btn);
+  padding: var(--xl);
+  border-radius: var(--xl-20);
+  border: 2px solid black;
+  display: flex;
+  gap: var(--l);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+main div.modal .center .top {
+  width: 100%;
+  display: flex;
+  gap: var(--xl);
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+}
+main div.modal .center .top h1 {
+  font-size: var(--xl);
+  font-weight: 550;
+}
+main div.modal .center .top button {
+  font-size: var(--m);
+  padding: var(--m-10);
+  border-radius: var(--m-10);
+  border: none;
+  background-color: var(--green);
+  font-weight: 550;
+  cursor: pointer;
+  color: var(--pri-bg-color);
+}
+main div.modal .center .top button:active {
+  scale: 0.95;
+}
+main div.modal .center .title {
+  width: 100%;
+  display: flex;
+  gap: var(--xl);
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+}
+main div.modal .center .title div {
+  font-size: var(--l);
+}
+main div.modal .center .title input {
+  border: none;
+  font-size: var(--m);
+  padding: var(--s);
+  border-radius: var(--m);
+}
+main div.modal .center .desc {
+  display: flex;
+  gap: var(--xl);
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+}
+main div.modal .center .desc div {
+  font-size: var(--l);
+}
+main div.modal .center .desc input {
+  border: none;
+  font-size: var(--m);
+  padding: var(--s);
+  border-radius: var(--m);
+}
+main .modal.active {
+  display: flex;
+}/*# sourceMappingURL=style.css.map */
